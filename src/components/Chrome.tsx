@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { SECTIONS } from '@/data/articles';
 
-export const EDITION_DATE = 'Wednesday, September 30, 2026';
+export const EDITION_DATE = 'Sunday, December 13, 2026';
 
 /* ------------------------------------------------------------------ */
 /* Palm silhouette — used in the masthead and footer                    */

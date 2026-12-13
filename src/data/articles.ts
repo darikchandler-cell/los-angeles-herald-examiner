@@ -1,3 +1,5 @@
+import { FEATURES } from './features';
+
 export type Section =
   | 'Front Page'
   | 'Local'
@@ -21,6 +23,12 @@ export interface Article {
   hero?: boolean;
   neighborhood?: string;
   image?: string;
+  /** Caption under the lead photograph. */
+  heroCaption?: string;
+  /** Section titles inserted before the paragraph at this index. */
+  subheads?: { before: number; text: string }[];
+  /** Photographs inserted after the paragraph at this index. */
+  figures?: { after: number; src: string; alt: string; caption: string }[];
   body: string[];
 }
 
@@ -63,6 +71,7 @@ export function imageFor(article: Article): string | undefined {
 }
 
 export const ARTICLES: Article[] = [
+  ...FEATURES,
   {
     id: 'metro-line-completion',
     section: 'Front Page',

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link, useParams } from 'react-router';
 import { TopBar, Masthead, Footer } from '@/components/Chrome';
 import { StoryCard, DoubleRule } from '@/components/StoryCard';
@@ -73,18 +74,51 @@ export default function ArticlePage() {
             <div className="border-4 border-dusk bg-sand p-1.5 shadow-[6px_6px_0_0_#bc4b51]">
               <img
                 src={img}
-                alt={article.headline}
-                className="h-56 w-full object-cover sm:h-72"
+                alt={article.heroCaption ?? article.headline}
+                className="h-56 w-full object-cover sm:h-80"
               />
             </div>
+            {article.heroCaption && (
+              <figcaption className="mt-2 text-center font-serif text-sm italic leading-snug text-plum/70">
+                {article.heroCaption}
+              </figcaption>
+            )}
           </figure>
         )}
 
         <article className="font-serif text-lg leading-[1.8] text-dusk">
           {article.body.map((para, i) => (
-            <p key={i} className={i === 0 ? 'first-para' : 'mt-6'}>
-              {para}
-            </p>
+            <Fragment key={i}>
+              {article.subheads
+                ?.filter((s) => s.before === i)
+                .map((s) => (
+                  <h2
+                    key={s.text}
+                    className="mt-10 border-t border-terra/40 pt-6 font-display text-xl uppercase tracking-[0.14em] text-terra"
+                  >
+                    {s.text}
+                  </h2>
+                ))}
+              <p className={i === 0 ? 'first-para' : 'mt-6'}>
+                <RichText text={para} />
+              </p>
+              {article.figures
+                ?.filter((f) => f.after === i)
+                .map((f) => (
+                  <figure key={f.src} className="my-8">
+                    <div className="border-4 border-dusk bg-sand p-1.5 shadow-[6px_6px_0_0_#bc4b51]">
+                      <img
+                        src={f.src}
+                        alt={f.alt}
+                        className="max-h-[28rem] w-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-center font-serif text-sm italic leading-snug text-plum/70">
+                      {f.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+            </Fragment>
           ))}
         </article>
 
@@ -104,5 +138,21 @@ export default function ArticlePage() {
 
       <Footer />
     </div>
+  );
+}
+
+/** Italicizes *titles* in plain article text. Existing stories have no asterisks. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
+          <em key={i}>{part.slice(1, -1)}</em>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
   );
 }
