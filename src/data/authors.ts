@@ -8,6 +8,13 @@ export interface Author {
 
 export const AUTHORS: Author[] = [
   {
+    slug: 'darik-chandler',
+    name: 'Darik Chandler',
+    title: 'Contributor, Culture',
+    bio: 'Darik Chandler covers comics, film, video games, and animation for the Herald Examiner.',
+    email: 'dchandler@losangelesheraldexaminer.com',
+  },
+  {
     slug: 'dj-henderson',
     name: 'DJ Henderson',
     title: 'Contributor, Consumer Products & Trade Shows',
