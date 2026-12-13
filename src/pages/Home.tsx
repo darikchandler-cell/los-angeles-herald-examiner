@@ -11,7 +11,7 @@ export default function Home() {
   const local = bySection('Local');
   const politics = bySection('Politics');
   const business = bySection('Business');
-  const culture = bySection('Culture');
+  const culture = bySection('Culture').filter((a) => a.listedOnHome !== false);
   const sports = bySection('Sports');
   const opinion = bySection('Opinion');
   const weather = bySection('Weather');
@@ -58,7 +58,13 @@ export default function Home() {
 
         {/* Culture + Sports */}
         <div className="grid gap-8 py-6 sm:grid-cols-2">
-          <NewsColumn id="culture" title="Culture" articles={culture} />
+          <NewsColumn
+            id="culture"
+            title="Culture"
+            articles={culture}
+            archiveHref="/author/darik-chandler"
+            archiveLabel="Darik Chandler’s archive, 2024–2026"
+          />
           <NewsColumn id="sports" title="Sports" articles={sports} />
         </div>
 
@@ -116,10 +122,14 @@ function NewsColumn({
   id,
   title,
   articles,
+  archiveHref,
+  archiveLabel,
 }: {
   id: string;
   title: string;
   articles: ReturnType<typeof bySection>;
+  archiveHref?: string;
+  archiveLabel?: string;
 }) {
   return (
     <section id={id}>
@@ -127,6 +137,14 @@ function NewsColumn({
       {articles.map((a, i) => (
         <StoryCard key={a.id} article={a} showDek showImage={i === 0} />
       ))}
+      {archiveHref && archiveLabel && (
+        <Link
+          to={archiveHref}
+          className="mt-4 block text-center text-[12px] font-bold uppercase tracking-[0.18em] text-terra hover:underline"
+        >
+          {archiveLabel} →
+        </Link>
+      )}
     </section>
   );
 }

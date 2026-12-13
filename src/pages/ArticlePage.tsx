@@ -141,18 +141,41 @@ export default function ArticlePage() {
   );
 }
 
-/** Italicizes *titles* in plain article text. Existing stories have no asterisks. */
+/** Italicizes *titles* and turns [label](/path) into links. */
 function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\*[^*]+\*)/g);
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*[^*]+\*)/g);
   return (
     <>
-      {parts.map((part, i) =>
-        part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
-          <em key={i}>{part.slice(1, -1)}</em>
-        ) : (
-          <span key={i}>{part}</span>
-        )
-      )}
+      {parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (link) {
+          const [, label, href] = link;
+          if (href.startsWith('/')) {
+            return (
+              <Link
+                key={i}
+                to={href}
+                className="underline decoration-terra/70 underline-offset-2 hover:text-terra"
+              >
+                {label}
+              </Link>
+            );
+          }
+          return (
+            <a
+              key={i}
+              href={href}
+              className="underline decoration-terra/70 underline-offset-2 hover:text-terra"
+            >
+              {label}
+            </a>
+          );
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return <em key={i}>{part.slice(1, -1)}</em>;
+        }
+        return <span key={i}>{part}</span>;
+      })}
     </>
   );
 }

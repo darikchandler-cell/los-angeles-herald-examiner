@@ -34,7 +34,7 @@ export default function AuthorPage() {
 
   const stories = ARTICLES.filter((article) =>
     bylineNames(article.byline).includes(author.name)
-  );
+  ).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
   return (
     <div className="grain min-h-screen bg-cream text-dusk">
@@ -75,11 +75,18 @@ export default function AuthorPage() {
               No stories in this edition.
             </p>
           ) : (
-            <div className="grid gap-6 pt-4 sm:grid-cols-2">
-              {stories.map((article) => (
-                <StoryCard key={article.id} article={article} showImage={false} />
-              ))}
-            </div>
+            groupByYear(stories).map(([year, yearStories]) => (
+              <div key={year} className="pt-8">
+                <h3 className="mb-1 border-b border-terra/50 pb-1 text-center font-display text-lg uppercase tracking-[0.2em] text-dusk">
+                  {year}
+                </h3>
+                <div className="grid gap-6 pt-4 sm:grid-cols-2">
+                  {yearStories.map((article) => (
+                    <StoryCard key={article.id} article={article} showImage={false} />
+                  ))}
+                </div>
+              </div>
+            ))
           )}
         </section>
       </main>
@@ -87,4 +94,15 @@ export default function AuthorPage() {
       <Footer />
     </div>
   );
+}
+
+function groupByYear(stories: ReturnType<typeof ARTICLES.filter>) {
+  const years = new Map<string, typeof stories>();
+  for (const story of stories) {
+    const year = story.publishedAt.slice(0, 4);
+    const list = years.get(year) ?? [];
+    list.push(story);
+    years.set(year, list);
+  }
+  return [...years.entries()];
 }

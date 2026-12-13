@@ -1,3 +1,4 @@
+import { ARCHIVE } from './archive';
 import { FEATURES } from './features';
 
 export type Section =
@@ -29,6 +30,8 @@ export interface Article {
   subheads?: { before: number; text: string }[];
   /** Photographs inserted after the paragraph at this index. */
   figures?: { after: number; src: string; alt: string; caption: string }[];
+  /** Older stories stay off the front page and live on the contributor archive. */
+  listedOnHome?: boolean;
   body: string[];
 }
 
@@ -72,6 +75,7 @@ export function imageFor(article: Article): string | undefined {
 
 export const ARTICLES: Article[] = [
   ...FEATURES,
+  ...ARCHIVE,
   {
     id: 'metro-line-completion',
     section: 'Front Page',
